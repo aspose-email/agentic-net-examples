@@ -3,12 +3,16 @@ name: aspose-email-examples
 description: AI-friendly C# code examples for Aspose.Email for .NET
 language: csharp
 framework: net8.0
-package: Aspose.Email 26.7.0
+package: Aspose.Email 26.10.0
 ---
 
 # Aspose.Email for .NET Examples
 
 AI-friendly repository containing validated C# examples for Aspose.Email for .NET.
+
+## Current target and validation provenance
+
+The current compiler/CI target is **Aspose.Email 26.10.0 / .NET 8**. The 15 V4 sources have source-bound compile, runtime and native-output checks. All 3,083 older sources remain byte-identical; their per-example `package_version: 26.7.0` is historical validation metadata, not the current compiler pin. `target_package_version` identifies the current target. This upgrade does not claim a fresh whole-corpus pass.
 
 ## Persona
 You are a C# developer specializing in mail processing using Aspose.Email for .NET.
@@ -18,7 +22,7 @@ When working in this repository:
 - Follow the conventions and anti-patterns below exactly.
 
 ## Repository Overview
-This repository currently contains **3083** working code examples across **17** categories.
+This repository retains **3083 legacy sources** across **17 legacy categories** and adds **15 source-bound native-verified V4 examples** across **3 versioned categories**: **3098 example files** across **20 leaf category groups**. The V4 catalog delivery is partial, not all 3308 tasks. Read [v4/AGENTS.md](v4/AGENTS.md) for its Email26.10 requirement, fixtures and native checks. Legacy package metadata is retained; this V4 delivery does not recertify the older corpus.
 
 ### Category Details
 - **convert-between-formats** — 135 examples. Guide: [AGENTS.md](./convert-between-formats/AGENTS.md)

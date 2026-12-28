@@ -1,0 +1,35 @@
+using System;
+using System.IO;
+using System.Linq;
+using System.Text;
+using System.Text.Json;
+using Aspose.Email;
+using Aspose.Email.Mapi;
+
+// Synthetic local package smoke check, not a catalog example or network test.
+string emailVersion = typeof(MailMessage).Assembly.GetName().Version?.ToString() ?? "";
+string wordsVersion = typeof(Aspose.Words.Document).Assembly.GetName().Version?.ToString() ?? "";
+if (emailVersion != "26.10.0.0" || wordsVersion != "26.11.0.0")
+    throw new InvalidOperationException("Resolved SDK assemblies do not match the approved pins.");
+const string subject = "SDK upgrade verification";
+const string body = "Synthetic message with Unicode: résumé αβγ.";
+byte[] payload = Encoding.UTF8.GetBytes("Synthetic attachment payload.");
+using var message = new MailMessage("sender@fixture.invalid", "recipient@fixture.invalid", subject, body);
+message.Attachments.Add(new Attachment(new MemoryStream(payload), "fixture.txt"));
+message.Save("sdk-probe.eml", SaveOptions.DefaultEml);
+using var eml = MailMessage.Load("sdk-probe.eml");
+if (!eml.Subject.Contains(subject) || !eml.Body.Contains(body) || eml.Attachments.Count != 1)
+    throw new InvalidDataException("EML content or attachment did not roundtrip.");
+using var native = MapiMessage.FromMailMessage(message);
+native.Save("sdk-probe.msg", SaveOptions.DefaultMsgUnicode);
+using var msg = MapiMessage.Load("sdk-probe.msg");
+if (!msg.Subject.Contains(subject) || !msg.Body.Contains(body) || msg.Attachments.Count != 1)
+    throw new InvalidDataException("MSG content or attachment did not roundtrip.");
+using var savedPayload = new MemoryStream();
+msg.Attachments[0].Save(savedPayload);
+if (!savedPayload.ToArray().SequenceEqual(payload))
+    throw new InvalidDataException("MSG attachment bytes changed.");
+Console.WriteLine(JsonSerializer.Serialize(new {
+    emailVersion, wordsVersion, eml_roundtrip = true, msg_roundtrip = true,
+    attachment_bytes_preserved = true, live_network_operation = false
+}));

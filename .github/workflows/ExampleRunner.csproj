@@ -9,12 +9,11 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Aspose.Email" Version="26.1.0" />
-    <PackageReference Include="Aspose.Words" Version="26.1.0" />
-    <PackageReference Include="System.Security.Cryptography.Pkcs" Version="10.0.5" />
+    <PackageReference Include="Aspose.Email" Version="26.10.0" />
+    <PackageReference Include="Aspose.Words" Version="26.11.0" />
+    <PackageReference Include="System.Security.Cryptography.Pkcs" Version="10.0.16" />
     <PackageReference Include="HtmlAgilityPack" Version="1.12.4" />
-    <!-- Keep native assets present on linux to prevent runtime libSkiaSharp issues.
-         Don't pin a SkiaSharp version here to avoid NU1605 downgrades when Aspose.Words bumps its minimum. -->
-    <PackageReference Include="SkiaSharp.NativeAssets.Linux" />
+    <!-- Keep the approved Words/native-assets pair reproducible on Linux. -->
+    <PackageReference Include="SkiaSharp.NativeAssets.Linux" Version="4.152.1" />
   </ItemGroup>
 </Project>

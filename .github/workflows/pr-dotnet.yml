@@ -9,6 +9,9 @@ on:
     paths:
       - "**/*.cs"
       - ".github/workflows/pr-dotnet.yml"
+      - ".github/workflows/ExampleRunner.csproj"
+      - ".github/validation/**"
+      - "v4/validation/**"
   workflow_dispatch:
 
 jobs:
@@ -27,6 +30,20 @@ jobs:
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '8.0.x'
+
+      - name: Verify inventory and package alignment
+        run: python3 v4/validation/check_inventory.py
+
+      - name: Verify package graph and native save/reload
+        run: |
+          set -euo pipefail
+          workdir=$(mktemp -d)
+          trap 'rm -rf "$workdir"' EXIT
+          cp .github/workflows/ExampleRunner.csproj "$workdir/ExampleRunner.csproj"
+          cp .github/validation/sdk-package-smoke.cs.txt "$workdir/Program.cs"
+          cd "$workdir"
+          dotnet restore --verbosity minimal
+          dotnet run --configuration Release --no-restore
 
       - name: Find changed example files
         id: files
@@ -63,8 +80,8 @@ jobs:
         run: |
           set -euo pipefail
 
-          PKG_VERSION=26.1.0
-          WORDS_PKG_VERSION=26.1.0
+          PKG_VERSION=26.10.0
+          WORDS_PKG_VERSION=26.11.0
 
           for f in ${{ steps.files.outputs.files }}; do
             echo ""
@@ -83,19 +100,29 @@ jobs:
             fi
 
             cp "$f" "$workdir/Program.cs"
+            EXAMPLE_PKG_VERSION="$PKG_VERSION"
+            V4_TASK_ID=""
+            if [[ "$f" == v4/* ]]; then
+              EXAMPLE_PKG_VERSION=26.10.0
+              V4_TASK_ID="${f##*/}"
+              V4_TASK_ID="${V4_TASK_ID%.cs}"
+              fixture_dir="$GITHUB_WORKSPACE/v4/fixtures/$V4_TASK_ID"
+              if [ -d "$fixture_dir" ]; then
+                cp -R "$fixture_dir/." "$workdir/"
+              fi
+            fi
             pushd "$workdir" >/dev/null
 
             echo "Adding packages..."
-            dotnet add package Aspose.Email --version "$PKG_VERSION"
+            dotnet add package Aspose.Email --version "$EXAMPLE_PKG_VERSION"
             dotnet add package Aspose.Words --version "$WORDS_PKG_VERSION"
-            dotnet add package System.Security.Cryptography.Pkcs
-            dotnet add package HtmlAgilityPack
+            dotnet add package System.Security.Cryptography.Pkcs --version 10.0.16
+            dotnet add package HtmlAgilityPack --version 1.12.4
             # Aspose.Words uses SkiaSharp for some render/export paths (e.g., XPS/image output).
             # On linux runners, SkiaSharp managed assembly can be present without native assets,
             # causing runtime failures unless we include native assets explicitly.
-            # Don't pin a version here: Aspose.Words' dependency floor can change between releases,
-            # and pinning can cause NU1605 downgrade failures.
-            dotnet add package SkiaSharp.NativeAssets.Linux
+            # Match the approved generator's Words/native-asset dependency set.
+            dotnet add package SkiaSharp.NativeAssets.Linux --version 4.152.1
 
             echo "Restoring..."
             if ! dotnet restore; then
@@ -112,10 +139,20 @@ jobs:
             fi
 
             echo "Running..."
-            if ! dotnet run -c Release --no-build; then
+            if ! (
+              if [ "$V4_TASK_ID" = "95686" ]; then
+                export AMP_CSRF_TOKEN="local-fixture-token-95686"
+              fi
+              dotnet run -c Release --no-build
+            ); then
               echo "::error file=$f::dotnet run failed"
               echo "- Run failed" >> "$GITHUB_STEP_SUMMARY"
               exit 1
+            fi
+
+            if [ -n "$V4_TASK_ID" ]; then
+              echo "Checking V4 native operation..."
+              python3 "$GITHUB_WORKSPACE/v4/validation/check.py" "$V4_TASK_ID" "$workdir"
             fi
 
             popd >/dev/null

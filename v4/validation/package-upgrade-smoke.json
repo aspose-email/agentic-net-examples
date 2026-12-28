@@ -1,0 +1,14 @@
+{
+  "verified_at_pst": "2026-12-28T20:53:29+05:00",
+  "local_runtime": "osx-x64",
+  "ci_runtime": "linux-x64",
+  "result": {
+    "emailVersion": "26.10.0.0",
+    "wordsVersion": "26.11.0.0",
+    "eml_roundtrip": true,
+    "msg_roundtrip": true,
+    "attachment_bytes_preserved": true,
+    "live_network_operation": false
+  },
+  "scope": "Local native EML/MSG roundtrip and real resolved assembly versions; Linux execution is verified separately by GitHub CI."
+}
