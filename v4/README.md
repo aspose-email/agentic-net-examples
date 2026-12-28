@@ -24,7 +24,7 @@ Use `--task 95683` to select one task. Each source is independently runnable: cr
 
 The checks inspect saved AMP MIME/components and CID image bytes, calendar MSG fields and recipients, ICS events/reminders, PST imports and existing unrelated messages, and MBOX recipients/date/non-draft append behavior. Evaluation builds can add the SDK's evaluation marker. The examples do not certify client rendering, email delivery, remote image availability, live form endpoints or production CSRF verification. Task 95686 uses an explicitly synthetic local CSRF fixture; a production application must supply and validate a server-issued token.
 
-The existing GitHub workflow keeps the legacy 26.1 pipeline path unchanged. V4 paths alone use 26.10, receive their real fixtures and run the native checker after the existing compile/runtime gates. See [local validation evidence](validation/local-report.json) and the PR checks for the corresponding Linux run.
+The GitHub workflow and ExampleRunner now target Aspose.Email 26.10.0 for every selected path, matching the approved generator reference. The existing rendering dependency is pinned to Aspose.Words 26.11.0 and its matching SkiaSharp 4.152.1 assets. V4 paths receive their real fixtures and run the native checker after the compile/runtime gates. This change does not recertify all preserved legacy sources. See [local validation evidence](validation/local-report.json) and the PR checks for the corresponding Linux run.
 
 ## Example inventory
 

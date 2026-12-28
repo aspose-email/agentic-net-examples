@@ -1,14 +1,18 @@
 # Aspose.Email for .NET Task Examples Index
 
+The current compiler/CI target is **Aspose.Email 26.10.0 / .NET 8**. The 15 V4 sources have source-bound compile, runtime and native-output checks. All 3,083 older sources remain byte-identical; their per-example `package_version: 26.7.0` is historical validation metadata, not the current compiler pin. `target_package_version` identifies the current target. This upgrade does not claim a fresh whole-corpus pass.
+
+
 Search-friendly index of compile-and-run validated C# examples for Aspose.Email for .NET.
 
 ## Discovery Metadata
 - Product: Aspose.Email
 - Framework: net8.0
-- Package: Aspose.Email 26.7.0 legacy metadata; V4 uses 26.10.0
+- Package target: Aspose.Email 26.10.0; historical legacy validation metadata: 26.7.0
 - Examples: 3098 (3083 preserved legacy + 15 partial V4)
 - Categories: 20 leaf groups (17 legacy + 3 V4)
-- Last updated: 2026-11-20
+- Last updated: 2026-12-28
+- Example source update: 2026-11-20
 - Validation: compile-and-run passed before publication
 
 ## How To Use This Index

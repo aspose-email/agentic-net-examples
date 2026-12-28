@@ -4,10 +4,10 @@
   "platform": "net",
   "framework": "net8.0",
   "package": "Aspose.Email",
-  "package_version": "26.7.0",
+  "package_version": "26.10.0",
   "total_examples": 3098,
   "total_categories": 20,
-  "last_updated": "2026-11-20",
+  "last_updated": "2026-12-28",
   "generated_assets": {
     "readme": "README.md",
     "agents": "AGENTS.md",
@@ -19,13 +19,15 @@
   },
   "readiness_signals": {
     "standalone_examples": true,
-    "compile_and_run_validated": true,
+    "compile_and_run_validated": false,
     "category_agent_guides": true,
     "machine_readable_index": true,
     "machine_readable_search_index": true,
     "task_oriented_examples_index": true,
     "machine_readable_readiness": true,
-    "ai_friendly_navigation": true
+    "ai_friendly_navigation": true,
+    "historical_validation_available": true,
+    "bounded_v4_native_validation": true
   },
   "agentic_examples_section": "https://metrics.aspose.com/agents/sections/examples",
   "versioned_catalogs": {
@@ -33,7 +35,8 @@
       "examples": 3083,
       "categories": 17,
       "package_version": "26.7.0",
-      "validation_scope": "historical; not recertified by V4 delivery"
+      "validation_scope": "historical; not recertified by V4 delivery",
+      "target_package_version": "26.10.0"
     },
     "v4": {
       "catalog_task_total": 3308,
@@ -51,5 +54,15 @@
     "compile_runtime_and_native_operation_verified": true,
     "manifest": "v4/manifest.json",
     "reproduce": "python3 v4/validation/run.py"
+  },
+  "target_package_version": "26.10.0",
+  "example_sources_last_updated": "2026-11-20",
+  "validation_scope": {
+    "current_target": "Aspose.Email 26.10.0 / net8.0",
+    "verified_v4_sources": 15,
+    "legacy_sources_preserved": 3083,
+    "whole_legacy_corpus_revalidated": false,
+    "historical_legacy_metadata_package": "26.7.0",
+    "note": "Legacy per-example package_version records historical validation provenance; target_package_version is the current CI target. No fresh all-corpus pass is claimed."
   }
 }

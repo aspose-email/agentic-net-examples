@@ -1,5 +1,12 @@
 # Aspose.Email for .NET Examples
 
+## Current package target and verification scope
+
+The current compiler/CI target is **Aspose.Email 26.10.0 / .NET 8**. The 15 V4 sources have source-bound compile, runtime and native-output checks. All 3,083 older sources remain byte-identical; their per-example `package_version: 26.7.0` is historical validation metadata, not the current compiler pin. `target_package_version` identifies the current target. This upgrade does not claim a fresh whole-corpus pass.
+
+See the [package alignment and verification record](v4/validation/package-upgrade.md) for dependency pins, reproduction and discovery-date semantics.
+
+
 Build-validated C# examples for Aspose.Email for .NET, organized for developers, AI coding agents, and LLM-based development tools.
 
 ## Partial V4 delivery (2026-11-20)

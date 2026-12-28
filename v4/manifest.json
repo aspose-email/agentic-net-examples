@@ -431,5 +431,7 @@
       "upstream_evidence_id": "ops/worker_sessions/email-overnight-codex-20261120_073416/evidence/95610/verification.json"
     }
   ],
-  "validation_report": "v4/validation/local-report.json"
+  "validation_report": "v4/validation/local-report.json",
+  "last_revalidated_date": "2026-12-28",
+  "current_validation_report": "v4/validation/local-report.json"
 }

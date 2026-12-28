@@ -5,8 +5,10 @@
 - Examples: 3098 (3083 preserved legacy + 15 partial V4)
 - Categories: 20 leaf groups (17 legacy + 3 V4)
 - Framework: net8.0
-- Package: Aspose.Email 26.7.0 legacy metadata; V4 uses 26.10.0
-- Last updated: 2026-11-20
+- Package target: Aspose.Email 26.10.0; historical legacy validation metadata: 26.7.0
+- Last updated: 2026-12-28
+- Example source update: 2026-11-20
+- Validation scope: 15 native-verified V4 sources; preserved legacy corpus is not wholly recertified on the current target.
 - Coding-agent instructions: ./AGENTS.md
 - Structured index: ./index.json
 - Search discovery index: ./search-index.json

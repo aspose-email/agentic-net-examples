@@ -250,7 +250,6 @@
       ]
     }
   ],
-  "validation_date": "2026-11-20",
-  "source_selection": "Only unchanged source hashes matching prior native operation evidence",
-  "scope": "Fresh compile, runtime and saved-operation assertions for fifteen V4 sources; no legacy recertification or complete catalog claim"
+  "reverified_at_pst": "2026-12-28T20:52:50+05:00",
+  "scope": "Fresh bounded source-bound V4 native verification on official Aspose.Email 26.10.0; 3083 preserved legacy sources are not recertified by this run."
 }

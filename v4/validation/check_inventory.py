@@ -3,6 +3,8 @@ from pathlib import Path
 import hashlib
 import json
 import subprocess
+import re
+import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[2]
 manifest = json.loads((ROOT / "v4/manifest.json").read_text())
@@ -28,4 +30,28 @@ assert paths == {r["path"] for c in indices["categories"] if c["name"].startswit
 for item in search["examples"] + search["documents"]:
     assert (ROOT / item["path"]).is_file(), item["path"]
 assert len(list((ROOT / "v4").rglob("*.cs"))) == 15
+for metadata in [indices, search, readiness]:
+    assert metadata["package_version"] == metadata["target_package_version"] == "26.10.0"
+    assert metadata["validation_scope"]["whole_legacy_corpus_revalidated"] is False
+    assert metadata["versioned_catalogs"]["legacy"]["package_version"] == "26.7.0"
+for item in search["examples"]:
+    assert item["target_package_version"] == "26.10.0"
+    if not item["path"].startswith("v4/"):
+        assert item["package_version"] == "26.7.0" and "historical" in item["validation_scope"]
+assert readiness["readiness_signals"]["compile_and_run_validated"] is False
+assert readiness["readiness_signals"]["bounded_v4_native_validation"] is True
+project = ET.parse(ROOT / ".github/workflows/ExampleRunner.csproj")
+versions = {node.attrib["Include"]: node.attrib.get("Version") for node in project.iter("PackageReference")}
+assert versions["Aspose.Email"] == "26.10.0"
+assert versions["Aspose.Words"] == "26.11.0"
+assert versions["SkiaSharp.NativeAssets.Linux"] == "4.152.1"
+assert versions["System.Security.Cryptography.Pkcs"] == "10.0.16"
+assert versions["HtmlAgilityPack"] == "1.12.4"
+workflow = (ROOT / ".github/workflows/pr-dotnet.yml").read_text()
+assert re.search(r"^\s*PKG_VERSION=26\.10\.0$", workflow, re.M)
+assert re.search(r"^\s*WORDS_PKG_VERSION=26\.11\.0$", workflow, re.M)
+assert "dotnet add package SkiaSharp.NativeAssets.Linux --version 4.152.1" in workflow
+assert "dotnet add package System.Security.Cryptography.Pkcs --version 10.0.16" in workflow
+assert "dotnet add package HtmlAgilityPack --version 1.12.4" in workflow
 print("Inventory passed: 3083 preserved legacy + 15 V4 sources = 3098; 20 leaf category groups.")
+print("Package alignment passed: Email26.10 / Words26.11 / Skia4.152.1; historical validation remains explicit.")
